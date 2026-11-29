@@ -1,5 +1,5 @@
-# UEMM 0.6.8-proto.4
-Released 2026-11-27
+# UEMM 0.6.9-proto.1
+Released 2026-11-29
 
 > [!CAUTION]
 > **WARNING: EXPERIMENTAL SOFTWARE, WRITTEN BY AI**
@@ -24,24 +24,13 @@ Released 2026-11-27
 - **The F1 panel.** Who's here, their ping, the join code.
 - **A launcher that just works.** Finds your game, installs in one click, checks versions, and writes your bug reports.
 
-## New in 0.6.8-proto.4
+## New in 0.6.9-proto.1
 This build contains everything below.
 
 **New in this prototype**
-- A plank or other object someone has just put down is now solid for everyone almost at once, also when a player is standing right next to it. Before, it could stay like a ghost for up to five seconds, and a friend stepping onto it could fall through.
-- During a world transfer the players panel now says the world is being sent or received. Before, it showed a misleading, very high ping figure that looked like a broken connection.
-
-**Added in prototype 3**
-- Pushing, ramming and striking no longer close the game in the rare moments found in testing (a body waking up, collapsing or with no floor under it): the push of that moment is left out instead. Before, the game could crash.
-
-**Added in prototype 2**
-- Running into another player, or into an enemy that another player is fighting, now pushes them as the game does, with a weapon in hand or with empty hands. Before, it was like running into a wall.
-- With three or more players, hits and shoves between two players who joined the host, or on an enemy that one of them is fighting, now land on that player's screen too. Before, only the player who struck or shoved saw them.
-- This prototype only plays with this same prototype: it cannot share a session with an earlier prototype or with the current release.
-
-**Added in prototype 1**
-- Hits on a friend, or on an enemy that is fighting someone else, now land with their full weight: the body moves as it should, a stumble plays out, and a killing blow throws the enemy the way it was hit. Before, those hits felt weak.
-- Every player in a session needs this same prototype.
+- The host can now save the game under a name of its own: press Escape, choose SAVE, type a name and press Save. The save appears in CONTINUE under that name, right under the game being played, and every friend's character is in it, with its own name. A named save stays usable after a death: how strictly you play is up to your group. Before, a co-op game had only its one save.
+- After continuing a saved game, every friend now finds their own character and can take it over. Before, a friend's character could be missing, with a copy of the host's character in its place, and the menu said their character was elsewhere.
+- Saved co-op games from the current release carry over, each friend with their character. Going back to the current release afterwards with the same saved games is not recommended.
 
 ## Known issues
 Not fixed yet:
