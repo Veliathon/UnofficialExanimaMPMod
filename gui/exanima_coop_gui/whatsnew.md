@@ -1,5 +1,5 @@
-# UEMM 0.6.9
-Released 2026-11-29
+# UEMM 0.6.8
+Released 2026-11-27
 
 > [!CAUTION]
 > **WARNING: EXPERIMENTAL SOFTWARE, WRITTEN BY AI**
@@ -24,11 +24,13 @@ Released 2026-11-29
 - **The F1 panel.** Who's here, their ping, the join code.
 - **A launcher that just works.** Finds your game, installs in one click, checks versions, and writes your bug reports.
 
-## New in 0.6.9
-- The host can now save the game under a name they choose: press Escape, choose SAVE, type a name and press Save; a name that is taken asks before it is replaced. The save keeps the game as it was when the menu was opened. Think of it as a branch of your game: it appears in CONTINUE under that name, right under the game being played, with every friend's character in it, and when you continue it, that branch carries on from there. To keep a moment for later, save a new branch. A named save stays usable after a death: how strictly you play is up to your group. Before, a co-op game had only its one save.
-- Continuing a saved game no longer swaps a friend's character for a copy of the host's: we found the cause and fixed it. Before, a friend's character could be missing, with a copy of the host's character in its place, and the menu said their character was elsewhere. A save that was already damaged before this version stays damaged: start from an older save or a new game.
-- Saved co-op games from the previous version carry over. Going back to the previous version afterwards is not recommended: with many saved games, older ones can lose track of which friend plays which character.
-- Everyone in a session needs this version, so update together: named saves and the fix for the copied character need the host on this version.
+## New in 0.6.8
+- Hits on a friend, or on an enemy that is fighting someone else, now land with their full weight: the body moves as it should, a stumble plays out, and a killing blow throws the enemy the way it was hit. Before, those hits felt weak.
+- Running into another player, or into an enemy that another player is fighting, now pushes them, with a weapon in hand or with empty hands. Before, it was like running into a wall.
+- With three or more players, all of this also works between two players who both joined the host, and on an enemy that one of them is fighting. Before, those hits and shoves were not passed on.
+- A plank or other object someone has just put down is now solid for everyone almost at once, also when a player is standing right next to it. Before, it could stay like a ghost for up to five seconds, and a friend stepping onto it could fall through.
+- During a world transfer the players panel now says the world is being sent or received. Before, it showed a misleading, very high ping figure that looked like a broken connection.
+- Everyone in a session needs this version: it cannot play together with the previous one, so update together.
 
 ## Known issues
 Not fixed yet:
