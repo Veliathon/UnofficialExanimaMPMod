@@ -25,6 +25,7 @@ from . import bugreport as BR
 from . import compact as C
 from . import directview as DV
 from . import downgrade as DG
+from . import extras as XT
 from . import handoff as HO
 from . import licence as LIC
 from . import notice as NT
@@ -563,9 +564,19 @@ class App:
         route_tip.at = lambda x, y: self._route_tip(self.route_seg.options[self.route_seg._index_at(x)][0])
         self.route_tip = Tooltip(self.route_seg, route_tip, at_cursor=True)
         self.route_seg.pack(side="left", anchor="sw")
+
+
+
+        self.extras_shown = False
+        self.extras_seg = FolderTabs(tab_row, [("extras", "Extras")], None, command=lambda _v: self._show_extras(True), height=SEG_H,
+                                     tab_w=C.TOP_TAB_W)
+        self.extras_seg.pack(side="right", anchor="se")
         self.folder = FolderPanel(self.route_top, pad=C.FOLDER_PAD)
         self.folder.pack(side="top", fill="both", expand=True)
-        self.route_seg.on_selected = self.folder.set_gap
+
+
+        self.route_seg.on_selected = lambda span: self.folder.set_gap(span) if self.route_seg.active else None
+        self.extras_seg.on_selected = lambda span: self.folder.set_gap((span[0] + self.extras_seg.winfo_x(), span[1] + self.extras_seg.winfo_x())) if span else None
         fi = self.folder.inner
 
         sub = tk.Frame(fi, bg=T.FOLDER)
@@ -590,6 +601,7 @@ class App:
         self.manual_off_text = tk.Label(mo, text=SV.MANUAL_DISABLED_TEXT, bg=T.FOLDER, fg=T.MUTED, font=T.font(10),
                                         justify="center", wraplength=px(440 if self.wide else C.section_col_w(False, W) - 20))
         self.manual_off_text.pack(pady=(px(6), 0))
+        self._build_extras(fi)
         self.stage = tk.Frame(self.left, bg=T.BG)
         self.stage.pack(side="top", fill="both", expand=True)
         self._placed = False
@@ -905,6 +917,14 @@ class App:
         ""
 
         if e.widget is not self.root or not getattr(self, "_placed", False):
+            return
+        try:
+            if self.root.state() == "zoomed":
+
+
+
+                return
+        except tk.TclError:
             return
         g = getattr(self, "geometry", None)
         if not g:
@@ -1857,6 +1877,7 @@ class App:
                 self.route_top.pack(side="top", fill="both", expand=True)
             self.left.grid_configure(sticky="nsew", padx=(0, 0))
         else:
+            self._show_extras(False)
             self.route_top.pack_forget()
             if not self.stage.winfo_manager():
                 self.stage.pack(side="top", fill="both", expand=True)
@@ -1907,6 +1928,7 @@ class App:
 
     def _on_route_tab(self, route):
         self.clear_banner()
+        self._show_extras(False)
         self._set_route(route)
         if self.mode == "host":
             self._refresh_host_addr()
@@ -2518,6 +2540,8 @@ class App:
         ""
 
 
+        if self.extras_shown:
+            return
         off = SV.manual_off_shown(self.manual, self.route)
         if off and not self.manual_off.winfo_manager():
             hide_all_tips()
@@ -2528,6 +2552,57 @@ class App:
             self.manual_off.pack_forget()
             self.sub_row.pack(side="top", fill="x", pady=(0, px(GAP + 2)))
             self.form_stage.pack(side="top", fill="both", expand=True)
+
+    def _build_extras(self, parent):
+        ""
+
+
+
+        p = tk.Frame(parent, bg=T.FOLDER)
+        self.extras_panel = p
+        self.extras_vars = {}
+        self.extras_rows = {}
+        self.extras_tips = {}
+        for r in XT.load():
+            var = tk.BooleanVar(value=bool(XT.value_of(self.s, r["key"])))
+            self.extras_vars[r["key"]] = var
+            cb = CheckBox(p, r["label"], var, command=lambda k=r["key"], v=var: self._on_extra(k, v.get()))
+            cb.pack(anchor="w", pady=(px(4), px(4)))
+            self.extras_rows[r["key"]] = cb
+
+
+            self.extras_tips[r["key"]] = Tooltip(cb, r["tooltip"], also=cb.winfo_children(), below_pointer=True)
+
+    def _on_extra(self, key, on):
+        ""
+        self.s["extras"] = XT.with_choice(self.s, key, on)
+        self.save_settings()
+
+    def _show_extras(self, on):
+        ""
+
+
+        hide_all_tips()
+        if on and not self.extras_shown:
+            self.extras_shown = True
+            for w in (self.sub_row, self.form_stage, self.manual_off):
+                w.pack_forget()
+            self.extras_panel.pack(side="top", fill="both", expand=True)
+            self.route_seg.active = False
+            self.route_seg._draw()
+            self.extras_seg.set("extras")
+            self.folder.set_square_right(True)
+        elif not on and self.extras_shown:
+            self.extras_shown = False
+            self.extras_panel.pack_forget()
+            self.extras_seg.value = None
+            self.folder.set_square_right(False)
+            self.route_seg.active = True
+            self.sub_row.pack(side="top", fill="x", pady=(0, px(GAP + 2)))
+            self.form_stage.pack(side="top", fill="both", expand=True)
+            self.extras_seg._draw()
+            self.route_seg._draw()
+            self._sync_manual_off()
 
     def _show_advanced(self, on):
         if on and not self.adv_box.winfo_manager():
@@ -2951,6 +3026,9 @@ class App:
             o["game_dir"] = self.opts.game_dir
         elif self.gate and self.gate.get("dir"):
             o["game_dir"] = self.gate["dir"]
+
+
+        o["extras"] = XT.launch_values(self.s, "join")
         return o
 
 
@@ -2984,6 +3062,7 @@ class App:
 
         password = "" if self.host_steam else self.v_host_pw.get()
         opts = dict(self._common_opts(), players=self.players, password=password, **SV.host_extra_opts(self.steam_ui, direct, self.access))
+        opts["extras"] = XT.launch_values(self.s, "host")
         self._flow_mode()
         self._show_running("host")
         self.run_bg(lambda: self.api.start_host(opts), lambda r: self._on_started(r, "host"))

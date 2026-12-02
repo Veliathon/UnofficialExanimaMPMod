@@ -1,5 +1,5 @@
-# UEMM 0.6.9-proto.1
-Released 2026-11-29
+# UEMM 0.7.0-proto.1
+Released 2026-12-02
 
 > [!CAUTION]
 > **WARNING: EXPERIMENTAL SOFTWARE, WRITTEN BY AI**
@@ -24,13 +24,20 @@ Released 2026-11-29
 - **The F1 panel.** Who's here, their ping, the join code.
 - **A launcher that just works.** Finds your game, installs in one click, checks versions, and writes your bug reports.
 
-## New in 0.6.9-proto.1
+## New in 0.7.0-proto.1
 This build contains everything below.
 
 **New in this prototype**
-- The host can now save the game under a name of its own: press Escape, choose SAVE, type a name and press Save. The save appears in CONTINUE under that name, right under the game being played, and every friend's character is in it, with its own name. A named save stays usable after a death: how strictly you play is up to your group. Before, a co-op game had only its one save.
-- After continuing a saved game, every friend now finds their own character and can take it over. Before, a friend's character could be missing, with a copy of the host's character in its place, and the menu said their character was elsewhere.
-- Saved co-op games from the current release carry over, each friend with their character. Going back to the current release afterwards with the same saved games is not recommended.
+- New: every new character now starts with a torch in its bag, so nobody has to share one light. Characters that already exist are not changed. The host can switch this off in the launcher's new Extras tab (Extra torches).
+- The host's game no longer closes in two rare cases: at a level change shortly after a character left the level (a summoned creature that ended, for example), and when an enemy woke up on a steep spot. Before, the host's game could close there, ending the session for everyone.
+- When a friend joins, rejoins or arrives from a level change, the host's open inventory, loot or chest window now closes, and nothing in it is lost. Before, the host could lose items from their own inventory, even a quest key, when a friend reconnected.
+- Faels now show their tails on every player's screen, and a demon's tail and wings move the same for everyone. Before, on the markets level a Fael could be shown without its tail.
+- After a level change, a friend's character no longer hops to a nearby spot when they take it over. Before, the host could see it appear in one place and jump to another about a second later.
+- A knocked-out friend now lies naturally on your screen while they are out. Before, their legs could stay twisted in an odd pose until they woke up.
+- During a level change, a friend still loading the new level now sees what it is waiting for, with a progress bar. Before, the screen stayed plain black, so a slow download looked like a hang.
+- A friend joining on a slow connection now keeps the character they chose while it is still downloading. Before, after three minutes another friend could take that character.
+- The launcher now finds the game when the Steam folder's name has letters outside plain English. Before, it could not find the game there.
+- Everyone in a session needs this version: it cannot play together with the current release.
 
 ## Known issues
 Not fixed yet:
@@ -56,6 +63,8 @@ Objects and items:
 - Rarely, a loose object, a dropped item or a carried bag shows differently on another player's screen: it jumps, is
   flung, or shows twice. The items inside agree. Tell us if one goes missing or doubles.
 - Using objects as tools, like wedging a lever or a door with a pot, is tested less.
+- An item the host is holding on the mouse pointer while a friend joins, rejoins or arrives can still be lost. Put
+  it down first.
 
 Other:
 - A late joiner may see someone's clothing colours or weapon quality differently.
