@@ -1,5 +1,5 @@
-# UEMM 0.7.0-proto.1
-Released 2026-12-02
+# UEMM 0.7.0-proto.2
+Released 2026-12-03
 
 > [!CAUTION]
 > **WARNING: EXPERIMENTAL SOFTWARE, WRITTEN BY AI**
@@ -24,10 +24,13 @@ Released 2026-12-02
 - **The F1 panel.** Who's here, their ping, the join code.
 - **A launcher that just works.** Finds your game, installs in one click, checks versions, and writes your bug reports.
 
-## New in 0.7.0-proto.1
+## New in 0.7.0-proto.2
 This build contains everything below.
 
 **New in this prototype**
+- When you host, your camera no longer swings when a friend turns their character. Before, near a friend, their mouse could turn the host's view, even all the way round.
+
+**Added in prototype 1**
 - New: every new character now starts with a torch in its bag, so nobody has to share one light. Characters that already exist are not changed. The host can switch this off in the launcher's new Extras tab (Extra torches).
 - The host's game no longer closes in two rare cases: at a level change shortly after a character left the level (a summoned creature that ended, for example), and when an enemy woke up on a steep spot. Before, the host's game could close there, ending the session for everyone.
 - When a friend joins, rejoins or arrives from a level change, the host's open inventory, loot or chest window now closes, and nothing in it is lost. Before, the host could lose items from their own inventory, even a quest key, when a friend reconnected.
