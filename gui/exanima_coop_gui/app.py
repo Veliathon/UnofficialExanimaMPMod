@@ -445,7 +445,8 @@ class App:
     def _show_risk_gate(self):
         ""
         self.root.protocol("WM_DELETE_WINDOW", self._licence_quit)
-        self.risk_gate = RK.RiskGate(self.root, self._risk_continue, self._licence_quit)
+
+        self.risk_gate = RK.RiskGate(self.root, self._risk_continue, self._licence_quit, on_short=self._fit_gate)
         self.risk_gate.pack(fill="both", expand=True, padx=(px(C.PAD_L), px(C.PAD_L)), pady=(px(12), px(14)))
         self._fit_gate()
 
@@ -466,10 +467,11 @@ class App:
             return
         self._build_main()
 
-    def _fit_gate(self):
+    def _fit_gate(self, extra=0):
+        ""
         root = self.root
         T.dark_title_bar(root)
-        x, y, w, h, _ = T.fit_window(px(self.win_h), px(self.win_w), T.work_area(), T._scale, None)
+        x, y, w, h, _ = T.fit_window(px(self.win_h) + extra, px(self.win_w), T.work_area(), T._scale, None)
         root.geometry("%dx%d+%d+%d" % (w, h, x, y))
 
     def _show_notice_gate(self):
@@ -714,11 +716,14 @@ class App:
         txt.tag_configure("text", foreground=T.MUTED, spacing1=px(2), spacing3=px(2))
         txt.tag_configure("bullet", lmargin1=px(4), lmargin2=px(16), spacing3=px(3))
 
-        txt.tag_configure("caution_title", font=T.font(11, "bold"), foreground=T.ERROR, background=T.ERROR_BG,
-                          spacing1=px(8), spacing3=px(4))
-        txt.tag_configure("caution", foreground=T.ERROR, background=T.ERROR_BG, spacing3=px(6))
+
+        txt.tag_configure("notice_label", font=T.font(10, "bold"), foreground=T.NOTICE, spacing1=px(8))
+        txt.tag_configure("notice_title", font=T.font(11, "bold"), foreground=T.TEXT, spacing3=px(4))
+        txt.tag_configure("notice", foreground=T.TEXT, spacing3=px(6))
+        txt.tag_configure("notice_lead", font=T.font(9, "bold"), foreground=T.TEXT, spacing3=px(6))
         for kind, text in blocks:
-            txt.insert("end", ("•  " + text if kind == "bullet" else text) + "\n", (kind,))
+            end = " " if kind == "notice_lead" else "\n"
+            txt.insert("end", ("•  " + text if kind == "bullet" else text) + end, (kind,))
         txt.configure(state="disabled")
         self.wn_text = txt
         self.wn_blocks = blocks
