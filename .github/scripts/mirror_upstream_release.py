@@ -161,6 +161,10 @@ def without_h1(text):
     return "\n".join(lines).strip() + "\n"
 
 
+def demote_headings(text):
+    return "\n".join("#" + line if re.match(r"^#{2,6} ", line) else line for line in text.splitlines())
+
+
 def write_heal_readme(staging, text):
     (staging / "HEAL-MOD.txt").write_text(text, encoding="utf-8", newline="\r\n")
 
@@ -239,33 +243,25 @@ def main():
 
     mirror_sha = sha256(zip_path)
 
+    upstream_release = release.get("html_url", "")
+    upstream_releases = f"https://github.com/{UPSTREAM}/releases"
     header = (
         f"> [!IMPORTANT]\n"
-        f"> This is a fork release, not an official upstream release. It mirrors upstream `{tag}` and adds the heal mod.\n"
-        f"> Download `{zip_path.name}` and start `Play UEMM + Heal.cmd`.\n\n"
+        f"> This is a fork release, not an official upstream release. It mirrors upstream [`{tag}`]({upstream_release}) and adds the heal mod.\n"
+        f"> Download `{zip_name}` and start `Play UEMM + Heal.cmd`.\n"
+        f"> Upstream release notes and downloads: [all releases]({upstream_releases})\n\n"
     )
-    body = header + (release.get("body") or "").strip()
-    if body:
-        body += "\n\n---\n\n"
-    body += f"""## This fork release
+    body = header + f"""## Heal mod
 
-This mirrors the upstream stable release `{tag}` and adds `ExanimaHealMod`.
+{demote_headings(without_h1(heal_text))}
 
-- Download `{zip_name}` and start `Play UEMM + Heal.cmd`.
-- Full usage and settings are below and in `HEAL-MOD.txt`.
-- The heal mod was verified against Exanima `V 0.9.5.2g`; a change to the supported game build may break its offsets.
+---
 
-Upstream release: {release.get("html_url", "")}
-
-Upstream asset SHA-256: `{upstream_sha}`
 Fork asset SHA-256: `{mirror_sha}`
-
-## Heal mod
-
-{without_h1(heal_text)}
 """
+    body = body.replace("\r\n", "\n").replace("\r", "\n")
     body_path = DIST / "release-body.md"
-    body_path.write_text(body, encoding="utf-8")
+    body_path.write_text(body, encoding="utf-8", newline="\n")
 
     set_output("skip", "false")
     set_output("tag", mirror_tag)
