@@ -1,4 +1,4 @@
-# UEMM 0.7.0-proto.4
+# UEMM 0.7.0-proto.5
 Released 2026-12-04
 
 > [!NOTE]
@@ -32,10 +32,13 @@ Released 2026-12-04
 - **The F1 panel.** Who's here, their ping, the join code.
 - **A launcher that just works.** Finds your game, installs in one click, checks versions, and writes your bug reports.
 
-## New in 0.7.0-proto.4
+## New in 0.7.0-proto.5
 This build contains everything below.
 
 **New in this prototype**
+- New: the launcher has a new Extras tab. Its first option, Extra torches, gives every new character a torch in its bag, so nobody has to share one light. It's off unless the host turns it on, and characters that already exist are not changed.
+
+**Added in prototype 4**
 - Extra torches is now off unless the host turns it on in the launcher's Extras tab, so a new character starts as it does in the game on its own.
 
 **Added in prototype 3**
