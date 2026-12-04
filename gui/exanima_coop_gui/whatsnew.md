@@ -1,5 +1,5 @@
-# UEMM 0.7.0-proto.3
-Released 2026-12-03
+# UEMM 0.7.0-proto.4
+Released 2026-12-04
 
 > [!NOTE]
 > **AI DISCLOSURE: SOFTWARE BUILT WITH THE ASSISTANCE OF AI**
@@ -32,10 +32,13 @@ Released 2026-12-03
 - **The F1 panel.** Who's here, their ping, the join code.
 - **A launcher that just works.** Finds your game, installs in one click, checks versions, and writes your bug reports.
 
-## New in 0.7.0-proto.3
+## New in 0.7.0-proto.4
 This build contains everything below.
 
 **New in this prototype**
+- Extra torches is now off unless the host turns it on in the launcher's Extras tab, so a new character starts as it does in the game on its own.
+
+**Added in prototype 3**
 - The launcher's first screen is now a plain AI disclosure: how the mod was built, what it does on your PC, how each release is checked, and the risk. The note after it no longer makes you wait.
 
 **Added in prototype 2**
