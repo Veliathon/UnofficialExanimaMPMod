@@ -1,0 +1,11 @@
+{
+  "hotkey": "F8",
+  "heal_amount": 0.05,
+  "focus_cost": 0.25,
+  "red_max": 0.25,
+  "focus_cap": 1.0,
+  "dead_threshold": 0.005,
+  "cooldown_ms": 1000,
+  "allow_knocked_out": true,
+  "probe_only": false
+}
