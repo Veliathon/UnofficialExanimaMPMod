@@ -43,6 +43,7 @@ cmake --build ExanimaHealMod/build
 - `.github/workflows/mirror-upstream-release.yml` runs on push to `main`, daily on a schedule, and by manual dispatch.
 - It mirrors the newest stable upstream GitHub release only. Tags without a published release (such as `v0.7.0-proto.5`) are ignored.
 - It creates `<upstream-tag>-heal` with `UEMM-<version>-Heal.zip`, containing the upstream asset plus `ExanimaHealMod/` and `Play UEMM + Heal.cmd`.
+- `ExanimaHealMod/README.md` is the canonical usage/config doc; the mirror copies it to `HEAL-MOD.txt`, appends it to the release README, and includes it in the release notes.
 - It does not update `main`, and it skips when the fork release already exists.
 - Test the packaging step locally with:
   `GITHUB_TOKEN=$(gh auth token) GITHUB_REPOSITORY=joshk418/UnofficialExanimaMPMod python .github/scripts/mirror_upstream_release.py`

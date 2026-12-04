@@ -145,30 +145,37 @@ def copy_heal_mod(staging):
         command.write_bytes(data)
 
 
-def write_heal_readme(staging, release, tag, version):
-    text = f"""ExanimaHealMod for Unofficial Exanima Multiplayer Mod {version}
-================================================================
+def heal_readme_text():
+    path = ROOT / "ExanimaHealMod" / "README.md"
+    if not path.is_file():
+        fail(f"missing heal-mod readme: {path}")
+    return path.read_text(encoding="utf-8").strip() + "\n"
 
-This fork release is based on upstream stable release {tag}:
-{release.get("html_url", "")}
 
-Start Play UEMM + Heal.cmd, not Exanima Co-op.exe, when you want the heal mod.
+def without_h1(text):
+    lines = text.splitlines()
+    if lines and lines[0].startswith("# "):
+        lines = lines[1:]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+    return "\n".join(lines).strip() + "\n"
 
-How it works
-- The launcher starts heal_watcher.exe, waits for exanima_coop.dll, then injects heal_spell.dll.
-- Press F8 in game to heal 0.05 permanent health for 0.25 Focus. Cooldown is 1 second.
-- Focus must cover the cost. Dead, full-health, or low-Focus casts do nothing.
 
-Configuration
-- Edit ExanimaHealMod\\bin\\config.json, then restart the game.
-- Logs: %APPDATA%\\ExanimaHealMod\\watcher.log and heal_spell.log.
-
-Caveats
-- Experimental, AI-written software. Back up your saves.
-- The heal mod was verified against Exanima V 0.9.5.2g. If upstream changes the supported game build, the offsets may not work.
-- UEMM and its files remain under the upstream LICENSE.txt. This fork adds the heal mod only.
-"""
+def write_heal_readme(staging, text):
     (staging / "HEAL-MOD.txt").write_text(text, encoding="utf-8", newline="\r\n")
+
+
+def append_heal_readme(staging, text, zip_name):
+    readme = staging / "README.md"
+    if not readme.is_file():
+        return
+    section = (
+        "\n\n---\n\n"
+        "## Heal mod (fork addition)\n\n"
+        f"This fork release asset is `{zip_name}`. Start `Play UEMM + Heal.cmd` for the heal mod.\n\n"
+        + without_h1(text)
+    )
+    readme.write_text(readme.read_text(encoding="utf-8").rstrip() + section, encoding="utf-8")
 
 
 def build_zip(staging, destination):
@@ -222,9 +229,12 @@ def main():
                 fail(f"upstream release is missing {relative}")
 
         copy_heal_mod(staging)
-        write_heal_readme(staging, release, tag, version)
+        heal_text = heal_readme_text()
+        zip_name = f"UEMM-{version}-Heal.zip"
+        write_heal_readme(staging, heal_text)
+        append_heal_readme(staging, heal_text, zip_name)
 
-        zip_path = DIST / f"UEMM-{version}-Heal.zip"
+        zip_path = DIST / zip_name
         build_zip(staging, zip_path)
 
     mirror_sha = sha256(zip_path)
@@ -241,15 +251,18 @@ def main():
 
 This mirrors the upstream stable release `{tag}` and adds `ExanimaHealMod`.
 
-- Download `{zip_path.name}` and start `Play UEMM + Heal.cmd`.
-- Press F8 to heal 0.05 permanent health for 0.25 Focus.
-- Read `HEAL-MOD.txt` for config, logs, and caveats.
+- Download `{zip_name}` and start `Play UEMM + Heal.cmd`.
+- Full usage and settings are below and in `HEAL-MOD.txt`.
 - The heal mod was verified against Exanima `V 0.9.5.2g`; a change to the supported game build may break its offsets.
 
 Upstream release: {release.get("html_url", "")}
 
 Upstream asset SHA-256: `{upstream_sha}`
 Fork asset SHA-256: `{mirror_sha}`
+
+## Heal mod
+
+{without_h1(heal_text)}
 """
     body_path = DIST / "release-body.md"
     body_path.write_text(body, encoding="utf-8")

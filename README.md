@@ -37,6 +37,7 @@ leave them visible in screenshots and videos, so nobody mistakes the mod for the
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Heal mod (fork addition)](#heal-mod-fork-addition)
 - [Hosting a game](#hosting-a-game)
 - [Joining a game](#joining-a-game)
 - [Networking](#networking)
@@ -81,9 +82,9 @@ Every player needs:
 Nothing else to install: everything the mod uses is in the download.
 
 ## Installation
-1. Back up your saves (see [Saves](#saves)). Download `UEMM-0.6.9.zip` from the Releases page.
+1. Back up your saves (see [Saves](#saves)). Download `UEMM-0.6.9-Heal.zip` from this fork's Releases page.
 2. Unzip it into its own folder, for example in your Documents. Keep the files together.
-3. Start **Exanima Co-op.exe**.
+3. Start **Play UEMM + Heal.cmd** for the heal mod, or **Exanima Co-op.exe** for plain UEMM.
 4. The first time, read the licence and choose **I agree**.
 5. The launcher finds your Steam copy of Exanima and checks its version. Click **Install** to add the mod to it (your
    game itself stays as it is).
@@ -106,6 +107,36 @@ off Smart App Control or other Windows security for the mod.
 The mod's loader and in-memory game changes can trigger antivirus warnings. A warning may be a false positive, but
 don't assume every flagged download is safe. Check you have the exact official release, and report the file,
 version and detection name so we can look into it. Do not disable your antivirus.
+
+## Heal mod (fork addition)
+
+This fork adds `ExanimaHealMod`. Start **Play UEMM + Heal.cmd** instead of **Exanima Co-op.exe**; the launcher starts
+the watcher first, waits for the co-op DLL, then injects the heal DLL.
+
+Press **F8** in game to heal **0.05 red health** for **0.25 Focus**. The red bar maximum is **0.25** and full Focus is
+**1.0**, so a full Focus bar pays for four heals: **0.20 red health**, or **80% of the red bar**. A press is refused
+when you are dead, at full red health, below the Focus cost, or during the 1-second cooldown; refused presses cost
+nothing and do not start the cooldown. If a heal would exceed 0.25 red health, it stops at 0.25 but still costs the
+full 0.25 Focus.
+
+Edit `ExanimaHealMod\bin\config.json` (the copy beside `heal_spell.dll`) and restart the game. Logs are in
+`%APPDATA%\ExanimaHealMod`. The same details ship as `HEAL-MOD.txt`; build notes are in
+[`ExanimaHealMod/README.md`](ExanimaHealMod/README.md).
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `hotkey` | `"F8"` | Trigger key. Supports `F1`-`F24`, `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`, or one character. Works only while the game is the foreground window. |
+| `heal_amount` | `0.05` | Red health restored per accepted press. Clamped to `0.001`-`0.25`. |
+| `focus_cost` | `0.25` | Focus spent per accepted press. Clamped to `0.0`-`1.0`. |
+| `red_max` | `0.25` | Maximum red health used for the full check and the heal cap. Clamped to `0.01`-`0.25`. Keep the game's value. |
+| `dead_threshold` | `0.005` | At or below this red health, healing is refused. Clamped to `0.0`-`0.05`. |
+| `cooldown_ms` | `1000` | Minimum time between accepted heals, in milliseconds. Clamped to `0`-`60000`. |
+| `probe_only` | `false` | If `true`, logs the values but does not change health or Focus. Use for testing. |
+| `focus_cap` | `1.0` | Loaded but not used by the current build. |
+| `allow_knocked_out` | `true` | Loaded but not used by the current build. |
+
+The default ratio is **0.20 red health per 1.0 Focus** (`0.05 / 0.25`). To make healing cheaper or stronger, change
+`heal_amount` and `focus_cost`; the DLL applies the clamps above.
 
 ## Hosting a game
 This release connects through **Steam** only: no port forwarding. At the top of the launcher, its **Steam** tab is
