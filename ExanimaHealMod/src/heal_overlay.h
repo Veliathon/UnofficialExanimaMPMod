@@ -323,6 +323,7 @@ inline int compose_button(Quad* quads, int x, int y, int size, float red, float 
     const bool dead = red <= cfg.dead_threshold;
     const bool full = red >= cfg.red_max - 0.00001f;
     const bool low_focus = blue + 0.000001f < cfg.focus_cost;
+    const bool focus_blocked = cfg.partial_cast ? blue <= 0.000001f : low_focus;
     bool cooling = false;
     if (cfg.cooldown_ms > 0 && last != 0) cooling = now - last < static_cast<ULONGLONG>(cfg.cooldown_ms);
     const bool flash = last != 0 && now - last < 200;
@@ -361,7 +362,7 @@ inline int compose_button(Quad* quads, int x, int y, int size, float red, float 
     }
     if (dead) push(fx, fy, fs, fs, 0.40f, 0.05f, 0.05f, 0.30f);
     else if (full) push(fx, fy, fs, fs, 0.50f, 0.50f, 0.50f, 0.22f);
-    else if (low_focus) push(fx, fy, fs, fs, 0.30f, 0.30f, 0.30f, 0.15f);
+    else if (focus_blocked) push(fx, fy, fs, fs, 0.30f, 0.30f, 0.30f, 0.15f);
     if (flash) push(fx, fy, fs, fs, 0.35f, 0.95f, 0.45f, 0.20f);
 
     float br, bgn, bbl, ba;

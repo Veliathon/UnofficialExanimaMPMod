@@ -35,7 +35,7 @@ cmake --build ExanimaHealMod/build
 - Player global slot: `0x1004F0830`.
 - Current layout: red `+0xD5C`, Focus `+0xD74`, Focus cap `+0xD78`, max health `+0x103C`; scanner match field `+0xD70` (yellow/display `+0xD58`).
 - Do not use the public `0xE80/0xE6C/0xE84` offsets. They are for `0.9.5.2c` and are absent from `0.9.5.2g`.
-- Defaults: F8 or a button click heals `0.05` red for `0.25` Focus. Dead/full/insufficient-Focus casts are rejected.
+- Defaults: F8 or a button click heals `0.05` red for `0.25` Focus. Dead/full-red casts are rejected. `partial_cast` (default on) scales a below-cost cast instead of refusing: all remaining Focus is spent and the heal is reduced by the same fraction; only zero Focus is rejected.
 - The scanner can log `player pointer did not match a known layout` at the main menu. That is normal until a save is loaded.
 - The game renders through **OpenGL** (`opengl32.dll` loaded dynamically; the exe has no Direct3D imports). Do not assume D3D hooks.
 - The overlay hooks `wglSwapBuffers` with vendored MinHook (`ExanimaHealMod/third_party/minhook`), draws GLSL 330 quads per frame, saves/restores GL state, and captures clicks with a `WH_MOUSE_LL` hook. On any hook/GL failure it logs and falls back to hotkey-only.

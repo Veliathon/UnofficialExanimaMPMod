@@ -16,10 +16,12 @@ A press is refused when:
 
 - red health is at or below `dead_threshold` (you are dead);
 - red health is already at `red_max` (full);
-- Focus is below `focus_cost`;
+- Focus is effectively zero (below `0.000001`), or below `focus_cost` with `partial_cast` off;
 - the `cooldown_ms` timer has not elapsed.
 
 Refused presses cost no Focus and do not start the cooldown.
+
+With `partial_cast` on (the default), a press with Focus below the full cost is scaled instead of refused: all remaining Focus is spent and the heal is reduced by the same fraction. At the default ratio of 0.05 red per 0.25 Focus, 0.10 Focus restores 0.02 red health. The exchange rate is unchanged, so no Focus is ever stranded below the threshold. The proportional cost is charged even when the heal is clipped by the red maximum, like a full cast.
 
 ## In-game button
 
@@ -27,7 +29,7 @@ The mod draws a spell button inside the game window, next to the bottom-right co
 
 - clicking it casts the heal exactly like `F8` (the click is consumed, so the game does not also react to it);
 - a grey wipe covers the button while the cooldown runs;
-- the border turns dark red when dead, grey when already at full red health, amber when Focus is below the cost;
+- the border turns dark red when dead, grey when already at full red health, amber when Focus is below the full cost (the cast is scaled down by `partial_cast`, not refused, unless Focus is zero);
 - it only appears once a player character is located, so menus and the main screen stay clean.
 
 The button is drawn by hooking the game's OpenGL `wglSwapBuffers` call (via MinHook) and rendering a small overlay each frame; it never touches the game's own spell or UI data. UEMM's chat uses the same render path, and the two hooks coexist. The `hotkey` remains available as a backup trigger.
@@ -46,6 +48,7 @@ Edit `ExanimaHealMod\bin\config.json`. That is the copy beside `heal_spell.dll`;
 | `cooldown_ms` | `1000` | Minimum time between accepted heals, in milliseconds. Clamped to `0`-`60000`. |
 | `probe_only` | `false` | If `true`, logs the values but does not change health or Focus. Use for testing. |
 | `overlay` | `true` | Draw the clickable heal button in the game window. |
+| `partial_cast` | `true` | With Focus below `focus_cost`, spend all remaining Focus and heal proportionally instead of refusing. Set `false` to require the full cost. |
 | `overlay_size` | `64` | Button size in pixels. Clamped to `24`-`192`. |
 | `overlay_margin_x` | `24` | Horizontal distance from the game window's right edge. Clamped to `0`-`1024`. |
 | `overlay_margin_y` | `24` | Vertical distance from the game window's bottom edge. Clamped to `0`-`1024`. |

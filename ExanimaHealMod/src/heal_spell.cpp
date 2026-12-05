@@ -67,18 +67,25 @@ void cast_heal(uintptr_t base) {
         log_values("refused: full", red, blue, g_config.heal_amount, g_config.focus_cost);
         return;
     }
+
+    float heal = g_config.heal_amount;
+    float cost = g_config.focus_cost;
     if (blue + 0.000001f < g_config.focus_cost) {
-        log_values("refused: focus", red, blue, g_config.heal_amount, g_config.focus_cost);
-        return;
+        if (!g_config.partial_cast || blue <= 0.000001f) {
+            log_values("refused: focus", red, blue, g_config.heal_amount, g_config.focus_cost);
+            return;
+        }
+        cost = blue;
+        heal = g_config.heal_amount * (blue / g_config.focus_cost);
     }
 
     if (g_config.probe_only) {
-        log_values("probe", red, blue, g_config.heal_amount, g_config.focus_cost);
+        log_values("probe", red, blue, heal, cost);
         return;
     }
 
-    const float new_red = std::min(g_config.red_max, red + g_config.heal_amount);
-    const float new_blue = std::max(0.0f, blue - g_config.focus_cost);
+    const float new_red = std::min(g_config.red_max, red + heal);
+    const float new_blue = std::max(0.0f, blue - cost);
     if (!heal::write_float(GetCurrentProcess(), player + g_layout.red, new_red)) {
         g_log.write("failed to write red health");
         return;
@@ -89,7 +96,7 @@ void cast_heal(uintptr_t base) {
     }
 
     g_ovshared.last_cast.store(now);
-    log_values("cast", new_red, new_blue, g_config.heal_amount, g_config.focus_cost);
+    log_values("cast", new_red, new_blue, heal, cost);
 }
 
 DWORD WINAPI worker_thread(LPVOID) {
@@ -99,9 +106,10 @@ DWORD WINAPI worker_thread(LPVOID) {
     g_hotkey = heal::vk_from_name(g_config.hotkey);
     {
         char line[192]{};
-        std::snprintf(line, sizeof(line), "config hotkey=%s heal=%.4f focus=%.4f cooldown=%d probe=%d overlay=%d",
+        std::snprintf(line, sizeof(line), "config hotkey=%s heal=%.4f focus=%.4f cooldown=%d probe=%d overlay=%d partial=%d",
                       g_config.hotkey.c_str(), g_config.heal_amount, g_config.focus_cost,
-                      g_config.cooldown_ms, g_config.probe_only ? 1 : 0, g_config.overlay ? 1 : 0);
+                      g_config.cooldown_ms, g_config.probe_only ? 1 : 0, g_config.overlay ? 1 : 0,
+                      g_config.partial_cast ? 1 : 0);
         g_log.write(line);
     }
     heal::overlay::start(&g_config, &g_ovshared, &g_log);

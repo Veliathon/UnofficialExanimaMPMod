@@ -9,6 +9,7 @@
   "allow_knocked_out": true,
   "probe_only": false,
   "overlay": true,
+  "partial_cast": true,
   "overlay_size": 64,
   "overlay_margin_x": 24,
   "overlay_margin_y": 24

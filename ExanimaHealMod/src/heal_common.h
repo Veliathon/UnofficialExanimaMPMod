@@ -92,6 +92,7 @@ struct Config {
     bool allow_knocked_out = true;
     bool probe_only = false;
     bool overlay = true;
+    bool partial_cast = true;
     int overlay_size = 64;
     int overlay_margin_x = 24;
     int overlay_margin_y = 24;
@@ -185,6 +186,7 @@ inline Config load_config(const std::filesystem::path& path, Log& log) {
     cfg.allow_knocked_out = json_bool(text, "allow_knocked_out", cfg.allow_knocked_out);
     cfg.probe_only = json_bool(text, "probe_only", cfg.probe_only);
     cfg.overlay = json_bool(text, "overlay", cfg.overlay);
+    cfg.partial_cast = json_bool(text, "partial_cast", cfg.partial_cast);
     cfg.overlay_size = json_int(text, "overlay_size", cfg.overlay_size);
     cfg.overlay_margin_x = json_int(text, "overlay_margin_x", cfg.overlay_margin_x);
     cfg.overlay_margin_y = json_int(text, "overlay_margin_y", cfg.overlay_margin_y);
