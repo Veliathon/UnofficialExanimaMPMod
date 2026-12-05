@@ -1,5 +1,6 @@
 #include "heal_common.h"
 #include "heal_memory.h"
+#include "heal_overlay.h"
 
 namespace {
 
@@ -14,7 +15,7 @@ heal::Layout g_layout{};
 bool g_have_layout = false;
 int g_hotkey = VK_F8;
 bool g_key_down = false;
-ULONGLONG g_last_cast = 0;
+heal::overlay::Shared g_ovshared;
 ULONGLONG g_last_scan_log = 0;
 
 bool game_is_foreground() {
@@ -40,11 +41,13 @@ void log_values(const char* prefix, float red, float blue, float heal, float cos
 
 void cast_heal(uintptr_t base) {
     const ULONGLONG now = GetTickCount64();
-    if (g_config.cooldown_ms > 0 && g_last_cast != 0 && now - g_last_cast < static_cast<ULONGLONG>(g_config.cooldown_ms)) return;
+    const ULONGLONG last_cast = g_ovshared.last_cast.load();
+    if (g_config.cooldown_ms > 0 && last_cast != 0 && now - last_cast < static_cast<ULONGLONG>(g_config.cooldown_ms)) return;
 
     uintptr_t player = read_player(base);
     if (!player || !heal::valid_player(GetCurrentProcess(), player, g_layout)) {
         g_have_layout = false;
+        g_ovshared.lost();
         g_log.write("player pointer became invalid; rescanning");
         return;
     }
@@ -85,7 +88,7 @@ void cast_heal(uintptr_t base) {
         return;
     }
 
-    g_last_cast = now;
+    g_ovshared.last_cast.store(now);
     log_values("cast", new_red, new_blue, g_config.heal_amount, g_config.focus_cost);
 }
 
@@ -96,11 +99,12 @@ DWORD WINAPI worker_thread(LPVOID) {
     g_hotkey = heal::vk_from_name(g_config.hotkey);
     {
         char line[192]{};
-        std::snprintf(line, sizeof(line), "config hotkey=%s heal=%.4f focus=%.4f cooldown=%d probe=%d",
+        std::snprintf(line, sizeof(line), "config hotkey=%s heal=%.4f focus=%.4f cooldown=%d probe=%d overlay=%d",
                       g_config.hotkey.c_str(), g_config.heal_amount, g_config.focus_cost,
-                      g_config.cooldown_ms, g_config.probe_only ? 1 : 0);
+                      g_config.cooldown_ms, g_config.probe_only ? 1 : 0, g_config.overlay ? 1 : 0);
         g_log.write(line);
     }
+    heal::overlay::start(&g_config, &g_ovshared, &g_log);
 
     wchar_t event_name[96]{};
     std::swprintf(event_name, 96, L"Local\\ExanimaHealReady-%lu", GetCurrentProcessId());
@@ -116,6 +120,8 @@ DWORD WINAPI worker_thread(LPVOID) {
         }
 
         const ULONGLONG now = GetTickCount64();
+        heal::overlay::poll_install();
+        if (g_ovshared.pending_click.exchange(false)) cast_heal(base);
         if (!g_have_layout) {
             if (g_last_scan_log == 0 || now - g_last_scan_log > 5000) {
                 std::string reason;
@@ -124,6 +130,7 @@ DWORD WINAPI worker_thread(LPVOID) {
                     g_player_slot = scan.slot - base;
                     g_layout = scan.layout;
                     g_have_layout = true;
+                    g_ovshared.locate(scan.slot, scan.layout);
                     char line[192]{};
                     std::snprintf(line, sizeof(line), "player located slot=0x%llX red=0x%X blue=0x%X layout=%s",
                                   static_cast<unsigned long long>(scan.slot), scan.layout.red, scan.layout.blue, scan.layout.name);
@@ -150,6 +157,7 @@ DWORD WINAPI worker_thread(LPVOID) {
         Sleep(10);
     }
 
+    heal::overlay::stop();
     if (ready) CloseHandle(ready);
     g_log.write("heal_spell stopping");
     return 0;
