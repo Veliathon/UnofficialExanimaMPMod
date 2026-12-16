@@ -1,5 +1,5 @@
-# UEMM 0.7.0
-Released 2026-12-04
+# UEMM 0.7.1
+Released 2026-12-16
 
 > [!NOTE]
 > **AI DISCLOSURE: SOFTWARE BUILT WITH THE ASSISTANCE OF AI**
@@ -32,18 +32,19 @@ Released 2026-12-04
 - **The F1 panel.** Who's here, their ping, the join code.
 - **A launcher that just works.** Finds your game, installs in one click, checks versions, and writes your bug reports.
 
-## New in 0.7.0
-- The launcher's first screen is now a plain AI disclosure: how the mod was built, what it does on your PC, how each release is checked, and the risk. The note after it no longer makes you wait.
-- When you host, your camera no longer swings when a friend turns their character. Before, near a friend, their mouse could turn the host's view, even all the way round.
-- New: the launcher has a new Extras tab. Its first option, Extra torches, gives every new character a torch in its bag, so nobody has to share one light. It's off unless the host turns it on, and characters that already exist are not changed.
-- The host's game no longer closes in two rare cases: at a level change shortly after a character left the level (a summoned creature that ended, for example), and when an enemy woke up on a steep spot. Before, the host's game could close there, ending the session for everyone.
-- When a friend joins, rejoins or arrives from a level change, the host's open inventory, loot or chest window now closes, and nothing in it is lost. Before, the host could lose items from their own inventory, even a quest key, when a friend reconnected.
-- Faels and demons now look the same on every player's screen: their tails and wings stay with the body. Before, on a friend's screen, a Fael's tail could come loose and be left behind.
-- After a level change, a friend's character no longer hops to a nearby spot when they take it over. Before, the host could see it appear in one place and jump to another about a second later.
-- A knocked-out friend now lies naturally on your screen while they are out. Before, their legs could stay twisted in an odd pose until they woke up.
-- During a level change, a friend still loading the new level now sees what it is waiting for, with a progress bar. Before, the screen stayed plain black, so a slow download looked like a hang.
-- A friend joining on a slow connection now keeps the character they chose while it is still downloading. Before, after three minutes another friend could take that character.
-- The launcher now finds the game when the Steam folder's name has letters outside plain English. Before, it could not find the game there.
+## New in 0.7.1
+- A friend's game no longer closes when they land a headshot with a flail. Before, such a blow could crash a joining player's game.
+- When a wounded character bleeds out while a friend's game is running it, such as an enemy that friend is fighting or the friend's own character, it now dies only when the friend's game says so. Before, the host's game could let it die on its own, out of step with the friend's screen. This may also have been the cause of the 'Error processing unconscious character' message; if you still see that message, please report it.
+- A friend's items are no longer lost when their connection drops, when they quit or their game closes, when the host saves, or when the group changes level. When in doubt, the item is kept.
+- When another player picks up a bag or pouch you have open, its window now closes, and an item a friend picks up just as their connection drops is no longer doubled. Before, both could leave two copies of an item.
+- A crystal in a friend's worn gear now keeps its charge on every player's screen after a level change or a rejoin. Before, it could show as empty.
+- A friend can now cast Command Dead and Raise Dead. Possess stays the host's spell, and a friend who casts it is told so. Before, friends could cast neither Raise Dead nor Possess.
+- When a friend presses the talk key, characters now answer as they would for the host: enemies stay silent, and a companion's window opens only when you are close enough to talk. Before, a friend was often told that a character only talks with the host, even an enemy.
+- A friend's lasting spells, such as Shell, Strikes and Mind Mask, now stay on after a level change, when the host reloads, or when the friend rejoins. Before, they ended and had to be cast again.
+- When a friend's character is on another level, the menu now says which level it is on and which level the host is on. Before, it said only that the character was on another level.
+- A friend's character no longer goes missing from a saved game after the friend falls to their death, or when the host's list of the friends' characters was lost. Before, the menu could then say the character was on another level.
+- The level's own music now plays after every load. Before, the main menu's music could keep playing in the first level.
+- New: the launcher's Extras tab has a second option, Party loyalty. Raised dead and Loyalty followers then stay friendly to every player and their allies, not only to the one who cast the spell; like Darren, they forgive a stray hit but fight back if you keep hitting them. It's off unless the host turns it on.
 - Everyone in a session needs this version: it cannot play together with the current release.
 
 ## Known issues

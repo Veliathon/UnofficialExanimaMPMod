@@ -7,6 +7,14 @@
    "tooltip": "Each new character starts with a torch in its bag, so nobody has to share one light. Characters that already exist are not changed. Applies in games you host; when you join a friend, the host's choice applies. Changes apply the next time you start the game.",
    "default": false,
    "applies": "host"
+  },
+  {
+   "key": "party_loyal",
+   "switch": "EXANIMA_COOP_PARTY_LOYAL",
+   "label": "Party loyalty",
+   "tooltip": "Raised dead (Command Dead) and Loyalty followers are friendly to every player and their allies, not only to the one who cast the spell. Like Darren, they forgive a stray hit but fight back if you keep hitting them. Applies in games you host; when you join a friend, the host's choice applies. Changes apply the next time you start the game.",
+   "default": false,
+   "applies": "host"
   }
  ]
 }
